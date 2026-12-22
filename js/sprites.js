@@ -730,6 +730,7 @@ export const POSTER_POSE = {
   chiang: { aF: [1.57, 0], aB: [0.6, 1.4], lF: [0.4, -0.2], lB: [-0.4, 0], tilt: 0.05, expr: 'smile' },
   tsai: { aF: [2.6, 1.6], aB: [0.6, 1.2], lF: [0.3, -0.2], lB: [-0.3, 0], tilt: 0, expr: 'smile' },
   hsieh: { aF: [1.57, 0], aB: [2.4, 0.4], lF: [0.6, -0.4], lB: [-0.5, 0], tilt: 0.2, expr: 'shout', prop: 'finger' },
+  jb: { aF: [1.57, 0], aB: [2.6, 0.4], lF: [0.4, -0.2], lB: [-0.4, 0], tilt: 0.05, expr: 'flat' },
 };
 
 // ---------- 主要繪製 ----------

@@ -1142,6 +1142,81 @@
         "sheet": "assets/characters/tsai/walk.webp",
         "frames": 6
       }
+    },
+    "jb": {
+      "idle": {
+        "sheet": "assets/characters/jb/idle.webp",
+        "frames": 4
+      },
+      "_standH": 250.0,
+      "attack1": {
+        "sheet": "assets/characters/jb/attack1.webp",
+        "frames": 3
+      },
+      "attack2": {
+        "sheet": "assets/characters/jb/attack2.webp",
+        "frames": 3
+      },
+      "attack3": {
+        "sheet": "assets/characters/jb/attack3.webp",
+        "frames": 4
+      },
+      "defend": {
+        "sheet": "assets/characters/jb/defend.webp",
+        "frames": 1
+      },
+      "down": {
+        "sheet": "assets/characters/jb/down.webp",
+        "frames": 1
+      },
+      "fall": {
+        "sheet": "assets/characters/jb/fall.webp",
+        "frames": 3
+      },
+      "hurt": {
+        "sheet": "assets/characters/jb/hurt.webp",
+        "frames": 2
+      },
+      "jump": {
+        "sheet": "assets/characters/jb/jump.webp",
+        "frames": 2
+      },
+      "jump_attack": {
+        "sheet": "assets/characters/jb/jump_attack.webp",
+        "frames": 2
+      },
+      "run": {
+        "sheet": "assets/characters/jb/run.webp",
+        "frames": 6
+      },
+      "special_down": {
+        "sheet": "assets/characters/jb/special_down.webp",
+        "frames": 4
+      },
+      "special_fwd": {
+        "sheet": "assets/characters/jb/special_fwd.webp",
+        "frames": 4
+      },
+      "special_up": {
+        "sheet": "assets/characters/jb/special_up.webp",
+        "frames": 4
+      },
+      "spin": {
+        "sheet": "assets/characters/jb/spin.webp",
+        "frames": 4
+      },
+      "super": {
+        "sheet": "assets/characters/jb/super.webp",
+        "frames": 6
+      },
+      "victory": {
+        "sheet": "assets/characters/jb/victory.webp",
+        "frames": 4
+      },
+      "walk": {
+        "sheet": "assets/characters/jb/walk.webp",
+        "frames": 6
+      }
     }
   },
   "posters": {
@@ -1154,7 +1229,8 @@
     "chiang": "assets/posters/chiang.webp",
     "hsieh": "assets/posters/hsieh.webp",
     "shen": "assets/posters/shen.webp",
-    "tsai": "assets/posters/tsai.webp"
+    "tsai": "assets/posters/tsai.webp",
+    "jb": "assets/posters/jb.webp"
   },
   "portraits": {
     "han": "assets/portraits/han.webp",
@@ -1167,14 +1243,16 @@
     "chiang": "assets/portraits/chiang.webp",
     "hsieh": "assets/portraits/hsieh.webp",
     "shen": "assets/portraits/shen.webp",
-    "tsai": "assets/portraits/tsai.webp"
+    "tsai": "assets/portraits/tsai.webp",
+    "jb": "assets/portraits/jb.webp"
   },
   "select": {
     "han": "assets/select/han.webp",
     "chiang": "assets/select/chiang.webp",
     "hsieh": "assets/select/hsieh.webp",
     "shen": "assets/select/shen.webp",
-    "tsai": "assets/select/tsai.webp"
+    "tsai": "assets/select/tsai.webp",
+    "jb": "assets/select/jb.webp"
   },
   "stages": {
     "intro_1": "assets/stages/intro_1.jpg",
@@ -1208,7 +1286,9 @@
     "ending2_hsieh": "assets/stages/ending2_hsieh.jpg",
     "intro_5_bg": "assets/stages/intro_5_bg.jpg",
     "title_bg": "assets/stages/title_bg.jpg",
-    "intro_3_bg": "assets/stages/intro_3_bg.jpg"
+    "intro_3_bg": "assets/stages/intro_3_bg.jpg",
+    "ending1_jb": "assets/stages/ending1_jb.jpg",
+    "ending2_jb": "assets/stages/ending2_jb.jpg"
   },
   "scenery": {
     "s1_apartment": "assets/scenery/s1_apartment.webp",

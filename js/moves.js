@@ -891,6 +891,74 @@ Object.assign(MOVES, {
       },
     },
   },
+  // ───────── 正義哥（從《正義俠》過來的客串角色）─────────
+  jb: {
+    special: {
+      name: '水柱連射', cost: 20, dur: 0.6, ai: 'proj',
+      update(f, b) {
+        const n = f.mv.n || 0;
+        if (n < 3 && f.stateT > 0.14 + n * 0.1) {
+          f.mv.n = n + 1;
+          b.sfx('special');
+          b.spawnProj({
+            owner: f, kind: 'jet', x: f.x + f.facing * 50, z: f.z, y: f.y + 62, vx: f.facing * 620,
+            life: 0.9, w: 30, h: 36, ...(n === 2 ? { dmg: 9, stun: 0.4, kb: 200, fall: 45 } : { dmg: 6, stun: 0.25, kb: 60, fall: 12 }),
+          });
+        }
+      },
+      pose: (f, T) => ({ aF: [1.57, 0], aB: [1.4, 0.3], tilt: 0.1, expr: 'flat' }),
+    },
+    specialUp: {
+      name: '重砲一發', cost: 24, dur: 0.7, ai: 'proj',
+      update(f, b) {
+        fireOnce(f, 0.32, () => {
+          b.sfx('throw');
+          b.shake(5, 0.15);
+          f.vx = -f.facing * 160;
+          b.spawnProj({
+            owner: f, kind: 'wball', x: f.x + f.facing * 50, z: f.z, y: f.y + 64, vx: f.facing * 460,
+            life: 1.3, w: 40, zr: 30, h: 60, dmg: 22, knock: true, launch: 340, kb: 280,
+          });
+        });
+      },
+      pose: (f, T) => (T < 0.32 ? { aF: [1.4, 0.2], aB: [1.2, 0.4], tilt: -0.1, expr: 'flat' } : { aF: [1.57, 0], aB: [1.4, 0.2], tilt: -0.25, expr: 'shout' }),
+    },
+    specialDown: {
+      name: '灑水降溫', cost: 22, dur: 0.7, ai: 'crowd',
+      update(f, b) {
+        fireOnce(f, 0.25, () => {
+          b.sfx('wave');
+          b.fx.add({ type: 'ring', x: f.x, z: f.z, y: 40, life: 0.5, r: 150, color: '#7fd4ff' });
+          b.fx.add({ type: 'text', x: f.x, z: f.z, y: 140, text: '冷靜一下', color: '#9fe2ff', size: 24, life: 0.8 });
+          f.heal(30, 30);
+          for (const e of b.enemiesOf(f)) {
+            if (Math.abs(e.x - f.x) < 150 && Math.abs(e.z - f.z) < 44 && e.y < 60) b.applyHit(f, e, { dmg: 10, knock: true, launch: 220, kb: 240, dir: sign(e.x - f.x) || 1 });
+          }
+        });
+      },
+      pose: (f, T) => ({ aF: [0.9, 0.3], aB: [0.7, 0.4], tilt: 0, expr: 'smile' }),
+    },
+    super: {
+      // 正義放水：舉起水槍，兩道大浪往前沖，最後一道把人沖倒
+      dur: 1.7, aiRange: 700, aiZ: 90,
+      update(f, b) {
+        f.vx = f.vz = 0;
+        const n = f.mv.n || 0;
+        if (n < 2 && f.stateT > 0.4 + n * 0.4) {
+          f.mv.n = n + 1;
+          const last = n === 1;
+          b.sfx('wave');
+          b.shake(9, 0.35);
+          b.spawnProj({
+            owner: f, kind: 'tide', x: f.x + f.facing * 30, z: f.z, y: 0, vx: f.facing * 680, life: 1.2, w: 64, zr: 100, h: 170,
+            pierce: true, unblockable: true, dir: f.facing,
+            ...(last ? { dmg: 32, knock: true, launch: 460, kb: 380 } : { dmg: 12, stun: 0.6, kb: 140, fall: 0 }),
+          });
+        }
+      },
+      pose: (f, T) => (T < 0.4 ? { aF: [2.8, 0.2], aB: [2.6, 0.2], expr: 'shout' } : { aF: [1.57, 0], aB: [1.4, 0.2], tilt: 0.2, expr: 'shout' }),
+    },
+  },
 });
 
 // 技能冷卻秒數：沒特別指定就依原本的耗氣換算（耗 25 氣 ≈ 6 秒）

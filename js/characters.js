@@ -212,6 +212,27 @@ export const CHARS = [
       bottom: '#1e2330', shoes: '#0b0b0b', tw: 21, hr: 14,
     },
   },
+  {
+    id: 'jb',
+    title: '正義哥',
+    type: '水槍制裁型・客串自《正義俠》',
+    quote: '戰士，沒有選擇戰場的權利。',
+    specials: [
+      { cmd: '防→攻', name: '水柱連射', desc: '水槍連噴三發，最後一發把人沖倒' },
+      { cmd: '防↑攻', name: '重砲一發', desc: '轟出一顆大水球，打飛前方對手' },
+      { cmd: '防↓攻', name: '灑水降溫', desc: '往四周灑水推開敵人，自己也回一點血' },
+    ],
+    superMove: { name: '正義放水', desc: '舉起水槍放出兩道大浪，把對手全部沖走' },
+    color: '#3fb6e8',
+    color2: '#0a2a3a',
+    stats: { pow: 4, spd: 3, def: 3 },
+    mul: { pow: 1.08, spd: 1.0, def: 1.04 },
+    look: {
+      skin: '#e0ad84', hair: 'side', hairColor: '#3a2618', glasses: 'rect', brows: 'intense', expr: 'flat',
+      top: 'shirt', topColor: '#3c8f9a', shirt: '#3c8f9a', tie: null,
+      bottom: '#b49a6a', shoes: '#2a5ad0', tw: 20, hr: 13.5,
+    },
+  },
 ];
 
 export const CHAR_BY_ID = Object.fromEntries(CHARS.map((c) => [c.id, c]));

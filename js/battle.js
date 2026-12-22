@@ -1719,6 +1719,79 @@ function drawProjExtra(ctx, p, x, y) {
       ctx.fillRect(13, -3, 3, 3);
       break;
     }
+    case 'jet': {
+      // 正義哥的水柱：往前飛的藍色水團＋水花
+      ctx.translate(x, y);
+      ctx.scale(d, 1);
+      ctx.fillStyle = 'rgba(120,200,255,0.9)';
+      ctx.beginPath();
+      ctx.ellipse(-6, 0, 30, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e8f8ff';
+      ctx.beginPath();
+      ctx.ellipse(4, -3, 14, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(160,220,255,0.85)';
+      for (let i = 0; i < 4; i++) ctx.fillRect(-40 - i * 10, -8 + Math.sin(p.t * 30 + i * 2) * 8, 6, 6);
+      break;
+    }
+    case 'wball': {
+      // 重砲：大水球
+      ctx.translate(x, y);
+      const r = 26 + Math.sin(p.t * 20) * 2;
+      const g = ctx.createRadialGradient(-8, -8, 4, 0, 0, r);
+      g.addColorStop(0, '#f0fbff');
+      g.addColorStop(0.4, '#7fd0ff');
+      g.addColorStop(1, '#1e78c8');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#0a3a6a';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(160,220,255,0.8)';
+      for (let i = 0; i < 5; i++) ctx.fillRect(-d * (r + 6 + i * 9), -10 + Math.sin(p.t * 25 + i) * 10, 5, 5);
+      break;
+    }
+    case 'tide': {
+      // 正義放水：藍色大浪＋大字
+      const a = Math.max(0, 1 - p.t / p.life);
+      ctx.globalAlpha = Math.min(1, a * 1.6);
+      ctx.translate(x, y);
+      ctx.scale(d, 1);
+      const g = ctx.createLinearGradient(0, -170, 0, 0);
+      g.addColorStop(0, '#9fe2ff');
+      g.addColorStop(1, '#1a6fd0');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-80, 0);
+      ctx.quadraticCurveTo(-70, -120, 10, -165);
+      ctx.quadraticCurveTo(70, -178, 58, -122);
+      ctx.quadraticCurveTo(24, -134, 30, -92);
+      ctx.quadraticCurveTo(44, -40, 70, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#06244a';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.fillStyle = '#f2fbff';
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.arc(8 + i * 9, -164 + Math.sin(p.t * 18 + i) * 4 + (i > 2 ? 8 : 0), 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.scale(d, 1);
+      ctx.font = "900 40px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#f2fbff';
+      ctx.strokeText('放水', -d * 4, -62);
+      ctx.fillStyle = '#0a2a5a';
+      ctx.fillText('放水', -d * 4, -62);
+      break;
+    }
     case 'sea': {
       // 洋流：橘色大浪＋黑體大字「洋流」
       const a = Math.max(0, 1 - p.t / p.life);
